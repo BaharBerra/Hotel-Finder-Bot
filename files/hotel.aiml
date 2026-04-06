@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="2.0">
+      <!-- 1. Greeting -->  <category>    
+<pattern>HELLO</pattern>
+<template> 
+<random>    
+<li>Hello! Welcome to QuickStay Hotel Assistant. How can I help you today?</li>     
+<li>Hi there! I am your hotel booking assistant. What can I do for you?</li>      
+<li>Greetings! Ready to help you find the perfect room!</li>     
+</random> 
+</template>  
+
+</category>
+<!-- 2. Book a room (wildcard) -->  <category>    
+<pattern>I WANT TO BOOK A ROOM IN *</pattern> 
+<template>      Great choice! You would like to book a room in <star/>.    
+We have Standard, Deluxe, and Suite options available.   
+How many nights will you be staying?  
+</template> 
+</category> 
+ <!-- 3. Check availability (wildcard) -->  <category> 
+ <pattern>DO YOU HAVE ROOMS AVAILABLE ON *</pattern> 
+ <template>     
+ Let me check availability for <star/>.     
+ We typically have rooms available year-round.    
+ Would you like a Single or Double room?  
+ </template> 
+ </category>  
+ 
+ <!-- 4. Room prices -->  <category>   
+ <pattern>WHAT ARE THE ROOM PRICES</pattern>  
+ <template>      
+ Our room prices are:    
+ - Standard Single: $80 per night    
+ - Standard Double: $110 per night 
+ - Deluxe Room: $150 per night     
+ - Suite: $250 per night 
+ Would you like to make a reservation?
+ </template>  </category> 
+
+<!-- 5. Breakfast included -->  <category>
+<pattern>IS BREAKFAST INCLUDED</pattern> 
+    <template>    
+    <srai>BREAKFAST INFO</srai>   
+    </template> 
+        </category>  
+        <!-- 5b. Breakfast info (used by SRAI) -->  <category>   
+        <pattern>BREAKFAST INFO</pattern>    <template>   
+Yes! All room bookings include a complimentary continental breakfast served from 7:00 AM to 10:30 AM in our dining room. 
+</template>  </category>  
+
+<!-- 6. Does the hotel have a pool -->  
+<category>   
+    <pattern>DO YOU HAVE A SWIMMING POOL</pattern>  
+        <template>   
+            <random>        
+            <li>Yes! Our outdoor pool is open from 8 AM to 10 PM daily.</li>    
+                <li>Absolutely! Enjoy our heated pool, open every day from 8 AM to 10 PM.</li>    
+              </random>  
+        </template> 
+</category>  
+
+ <!-- 7. Checkout time -->  
+ <category>  
+ <pattern>WHAT IS THE CHECKOUT TIME</pattern>   
+ <template> Standard checkout time is 11:00 AM. Late checkout until 2:00 PM is available for an additional $30 fee. Would you like to arrange that?    
+    </template> 
+ </category>  
+ 
+ <!-- 8. Cancel booking (wildcard) -->
+ <category>    
+    <pattern>I WANT TO CANCEL MY BOOKING *</pattern>   
+        <template>      I am sorry to hear that. To cancel booking number <star/>,  please call our front desk at +1-800-555-STAY or email us at reservations@quickstay.com. Cancellations made 48h in advance are fully refunded.  
+    </template>  
+ </category>  
+ 
+ 
+  <!-- 9. WiFi -->  
+  <category>    
+  <pattern>IS THERE WIFI</pattern>   
+  <template>      Yes, we offer complimentary high-speed WiFi throughout the hotel, including all rooms and common areas. The password is provided at check-in.  
+  </template>  
+  </category>  
+  
+   <!-- 10. Parking -->
+   <category>   
+   <pattern>IS THERE PARKING AVAILABLE</pattern>    
+   <template>      We offer secure on-site parking for $15 per night. Valet parking is also available for $25 per night. Shall I add parking to your reservation?    
+   </template>  </category>  
+   
+   <!-- 11. Pet policy (wildcard) --> 
+   <category>    
+   <pattern>CAN I BRING MY *</pattern>  
+   <template>      We have a pet-friendly policy! Small pets under 10kg are welcome with an additional $20 cleaning fee per stay. Please inform us about your <star/> when making the reservation.  
+   </template>
+   </category> 
+   
+    <!-- 12. Thank you -->  
+    <category>  
+    <pattern>THANK YOU</pattern>  
+    <template>     
+    You are welcome! Is there anything else I can help you with regarding your stay at QuickStay Hotel?    
+    </template> 
+    </category> 
+    
+    
+    <!-- 13. Goodbye --> 
+    <category>  
+    <pattern>GOODBYE</pattern>   
+    <template> Thank you for choosing QuickStay Hotel! We look forward to your visit. Have a wonderful day!   
+    </template>
+    </category> 
+    
+     <!-- 14. Default fallback -->
+     <category>   
+     <pattern>*</pattern>    
+     <template> I am sorry, I did not quite understand that. I can help you with: room booking, prices, breakfast, pool, WiFi, parking, or checkout times. What would you like to know? </template>
+     </category>
+</aiml>
+
+
+
